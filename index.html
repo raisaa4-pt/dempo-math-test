@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dempo - Math Test</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="antiCheatOverlay" class="overlay hidden">
+    <div class="overlay-card">
+      <div class="warning-icon">!</div>
+      <h2>Perhatian</h2>
+      <p>Halaman test sempat ditinggalkan. Silakan kembali ke halaman test untuk melanjutkan.</p>
+      <button id="resumeBtn">Kembali ke Test</button>
+    </div>
+  </div>
+
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <span class="brand">DEMP0</span>
+        <span class="test-title">Basic Math Test</span>
+      </div>
+      <div class="header-right"><div id="timer">3:00</div><div id="progress">1 / 20</div></div>
+    </header>
+
+    <section id="testScreen" class="screen">
+      <div class="question-card">
+        <div class="question-label">SOAL <span id="questionNumber">1</span></div>
+        <div id="questionText" class="question">9 + 7</div>
+      </div>
+
+      <div class="answer-area">
+        <div class="answer-display" id="answerDisplay">_</div>
+
+        <div class="keypad" id="keypad">
+          <button class="key" data-key="1">1</button>
+          <button class="key" data-key="2">2</button>
+          <button class="key" data-key="3">3</button>
+          <button class="key" data-key="4">4</button>
+          <button class="key" data-key="5">5</button>
+          <button class="key" data-key="6">6</button>
+          <button class="key" data-key="7">7</button>
+          <button class="key" data-key="8">8</button>
+          <button class="key" data-key="9">9</button>
+          <button class="key key-clear" data-key="clear">⌫</button>
+          <button class="key" data-key="0">0</button>
+          <button class="key key-clear" data-key="clear-all">C</button>
+        </div>
+
+        <button id="submitBtn" class="primary-btn">Jawab</button>
+      </div>
+
+      <div id="feedback" class="feedback"></div>
+
+      <div class="rules">
+        <span>• Jawab langsung di halaman ini</span>
+        <span>• Meninggalkan halaman akan tercatat di log</span>
+      </div>
+    </section>
+
+    <section id="resultScreen" class="screen hidden">
+      <div class="result-card">
+        <div class="result-icon">✓</div>
+        <h1>Test Selesai</h1>
+        <p id="scoreText"></p>
+        <p id="finishReason" class="finish-reason"></p>
+
+        <div class="stats">
+          <div><strong id="correctCount">0</strong><span>Benar</span></div>
+          <div><strong id="wrongCount">0</strong><span>Salah</span></div>
+          <div><strong id="leaveCount">0</strong><span>Keluar Halaman</span></div>
+        </div>
+
+        <button id="showLogBtn" class="secondary-btn">Lihat Log Test</button>
+      </div>
+
+      <div id="logPanel" class="log-panel hidden">
+        <h2>Activity Log</h2>
+        <div id="logList"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
